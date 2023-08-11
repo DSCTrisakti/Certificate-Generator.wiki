@@ -458,8 +458,6 @@ Programming Languages:
 ```
 <b>IMPORTANT NOTE: Make sure to always provide a description with comments to clarify each program flow.</b>
 
-### &copy; 2020 Mineversal. All rights reserved.
-
 <!------------------------------------------------------------------------------------------------->
 <!-- END OF FILE                                                                                 -->
 <!------------------------------------------------------------------------------------------------->
