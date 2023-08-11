@@ -119,6 +119,9 @@ By the way, in C++, <code>//</code> can be used to comment out lines. It is not 
 
 ```
 
+#### IMPORTANT NOTE FOR COMMENTS
+<b>Make sure to always provide a description with comments to clarify each program flow.</b>
+
 ### FORMULA
 Expressions should be separated by spaces (spaces) for easy viewing. Follow the example and code with spaces.
 ```c
@@ -456,7 +459,6 @@ Programming Languages:
 ```c
 /******** END OF FILE *********************************************************/
 ```
-<b>IMPORTANT NOTE: Make sure to always provide a description with comments to clarify each program flow.</b>
 
 <!------------------------------------------------------------------------------------------------->
 <!-- END OF FILE                                                                                 -->
