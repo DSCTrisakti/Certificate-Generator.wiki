@@ -380,6 +380,7 @@ TYPE OF VARIABLE:
 - c = Constant
 - etc depending on the type programming language
 
+#### IMPORTANT NOTES FOR NAMING RULES
 There is something else that is important for you to know when creating a name:
 - Use these naming rules as a general reference and as necessary, adjust the naming rules to the programming language you are using, because each programming language also has different naming rules.
 - Don't write the same name as the keyword (if, else, for, while, etc), because it will create errors and cannot be read by a program.
