@@ -341,7 +341,7 @@ YOUR CODE
 ```
 Note: Use end tag if lines are more than 5
 
-### NAMING RULES:
+### NAMING RULES
 
 The naming rules are largely the same and to make things easier there are three important things to note in naming:
 1. Type to distinguish each type.
@@ -384,6 +384,7 @@ TYPE OF VARIABLE:
 - etc depending on the type programming language
 
 #### IMPORTANT NOTES FOR NAMING RULES
+
 There is something else that is important for you to know when creating a name:
 - Use these naming rules as a general reference and as necessary, adjust the naming rules to the programming language you are using, because each programming language also has different naming rules.
 - Don't write the same name as the keyword (if, else, for, while, etc), because it will create errors and cannot be read by a program.
@@ -400,7 +401,7 @@ Here are some rules for creating a function/class:
 - The function name must represent its purpose. we also need to pay attention to the naming of the function. Make sure the name given represents the purpose or task of the function. This can also help other developers easily find out the purpose of the function you created.
 - Create functions to avoid code duplication. If you feel that you often write repetitive code. You should pay attention to the code. Because repetitive code is a strong candidate for creating a function. The goal is none other than so that the code can be reused, just by calling a function.
 
-### CODING/TYPING/WRITING CODE RULES:
+### CODING/TYPING/WRITING CODE RULES
 
 Make sure every format, space and indent in every typed program. follow the rules that have been determined as a reference to make it easier to read the code. Use the same structure for classes, functions, if, for, while, etc. (declaration and then opening curly brace <code>{</code> below it and don't forget to close the curly brace <code>}</code> after you finish typing the declaration)
 
