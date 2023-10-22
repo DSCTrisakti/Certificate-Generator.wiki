@@ -69,7 +69,7 @@ else if (langId == LANG_ID)
 
 In the case of nested states where blocks are created within blocks, further indent the area enclosed by <code>{</code> <code>}</code>. 
 ```c
-int fs_tf_analizeFileUpCommand(char *cmd, int size)
+bool fs_tf_analizeFileUpCommand(char *cmd, int size)
 {
 [Tab]int i;
 [Tab]for(i=0; i<size; i++)
