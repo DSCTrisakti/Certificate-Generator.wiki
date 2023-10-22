@@ -355,7 +355,7 @@ First is class, second is function and third is variable.
 FORMAT: <code>c[Class Type]_[Class Name].[File Extension]</code><br>
 EXAMPLE: <code>cg_Mamal.java</code> (Global/Public Class of Mamals), <code>cs_Car.java</code> (Static/Private Class of Cars)
 
-TYPE OF FUNCTION:
+TYPE OF CLASS:
 - g = Global/Public
 - s = Static/Private
 - d = Data Class
