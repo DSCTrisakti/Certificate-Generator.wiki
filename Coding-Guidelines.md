@@ -48,7 +48,7 @@ The description of blocks (units from <code>{</code> to <code>}</code>) is as sh
 
 Example:
 ```c
-for (i=0; i<MSG_MAX; i++)
+for ( i=0; i<MSG_MAX; i++ )
 {
 [Tab]<Syntax>
 [Tab]<Syntax>
@@ -57,11 +57,11 @@ for (i=0; i<MSG_MAX; i++)
 
 Other example:
 ```c
-if (langId == LANG_EN)
+if ( langId == LANG_EN )
 {
 [Tab]<Syntax>
 }
-else if (langId == LANG_ID)
+else if ( langId == LANG_ID )
 {
 [Tab]<Syntax>
 }
@@ -69,10 +69,10 @@ else if (langId == LANG_ID)
 
 In the case of nested states where blocks are created within blocks, further indent the area enclosed by <code>{</code> <code>}</code>. 
 ```c
-bool fs_tf_analizeFileUpCommand(char *cmd, int size)
+bool fs_tf_analizeFileUpCommand( char *cmd, int size )
 {
 [Tab]int i;
-[Tab]for(i=0; i<size; i++)
+[Tab]for( i=0; i<size; i++ )
 [Tab]{
 [Tab][Tab]<Syntax>
 [Tab][Tab]<Syntax>
@@ -83,7 +83,7 @@ bool fs_tf_analizeFileUpCommand(char *cmd, int size)
 
 Even if the block is a single statement and { } can be omitted, enclose it in <code>{</code> <code>}</code>. 
 ```c
-if(filePtr == null)
+if( filePtr == null )
 {
 [Tab]return ERR_CMD;
 }
@@ -122,7 +122,7 @@ By the way, in C++, <code>//</code> can be used to comment out lines. It is not 
 ### FORMULA
 Expressions should be separated by spaces (spaces) for easy viewing. Follow the example and code with spaces.
 ```c
-for(i=0; i<MAX_LOOP_NUM; i++)
+for( i=0; i<MAX_LOOP_NUM; i++ )
 {
 [Tab]if( ChgFileName() != TRUE )
 [Tab]{
@@ -130,7 +130,7 @@ for(i=0; i<MAX_LOOP_NUM; i++)
 [Tab]}
 [Tab]else
 [Tab]{
-[Tab][Tab]fileSize = GetFileSize(INDEX_FIRST, INDEX_LAST) + 256;
+[Tab][Tab]fileSize = GetFileSize( INDEX_FIRST, INDEX_LAST ) + 256;
 [Tab]}
 }
 ```
@@ -431,7 +431,7 @@ tf fg_tf_check_nume_inh( void )
     if ( ( stf_chk_iup_numeInh != (tf)TRUE )      /* within fix time APF/usft */
       || ( stf_chk_iup_inh_GE != (tf)TRUE  ) )    /* within Time_inh_GE */
     {
-        ttf_chk_numeinh = (tf)TRUE;        /* time is not passed */
+        ttf_chk_numeinh = (tf)TRUE;               /* time is not passed */
     }
 
     return( ttf_chk_numeinh );
@@ -495,15 +495,15 @@ static tf fs_tf_check_ChangeOfMind( void )
 
         ttf_chk_EGsts_START = fg_tf_chk_sqImp_EGsts_START();
 
-        if ( ( ( gu2_EGrpm_sq >= tu2_EGrpmST                  )   /* ② Egrpm≧EGRPM_Start_Engage+ EGRPM_Start_offset      */
-            && ( ttf_chk_EGsts_START == (tf)TRUE              )   /* ③ EGstatus = EG_START                                */
-            && ( sp_SOL.procState >= (u2)S10                  ) ) /* ④ Hybird係合要素解放制御開始時ソレノイドパターン成立 */
-          && ( ( stf_Hev_COM_RatioDiff == (tf)FALSE           )   /* ⑤ abs(inRpm - outRpm×newgear)≧CulcthEngageRpm_HEV  */
-            || ( stf_Hev_COM_MainPrs == (tf)FALSE             )   /* ⑥ Ps2が閾値以下 or メイン係合非作動                  */
-            || ( stf_Hev_COM_SubPrs == (tf)FALSE              ) ) /* ⑦ PS1 < max(P_ApplyAllow_HEVREL , Ps_WAIT_HEVREL_S1) */
-          && ( gtf_FlgNeAccAppAllow == (tf)TRUE                 ) /* ⑧ FlgNeAccAppAllow = TRUE                            */
-          && ( ( ( gu1_ESS_ENG_ST_sq != (u1)4               )     /* ESS_ENG_ST ≠4  */
-              && ( tu1_ESS_ENG_ST_status_sq == u1_SG_NORMAL ) )   /* gu1_ESS_ENG_ST_status = NORMAL  */
+        if ( ( ( gu2_EGrpm_sq >= tu2_EGrpmST                  )     /* ② Egrpm≧EGRPM_Start_Engage+ EGRPM_Start_offset      */
+            && ( ttf_chk_EGsts_START == (tf)TRUE              )     /* ③ EGstatus = EG_START                                */
+            && ( sp_SOL.procState >= (u2)S10                  ) )   /* ④ Hybird係合要素解放制御開始時ソレノイドパターン成立 */
+          && ( ( stf_Hev_COM_RatioDiff == (tf)FALSE           )     /* ⑤ abs(inRpm - outRpm×newgear)≧CulcthEngageRpm_HEV  */
+            || ( stf_Hev_COM_MainPrs == (tf)FALSE             )     /* ⑥ Ps2が閾値以下 or メイン係合非作動                  */
+            || ( stf_Hev_COM_SubPrs == (tf)FALSE              ) )   /* ⑦ PS1 < max(P_ApplyAllow_HEVREL , Ps_WAIT_HEVREL_S1) */
+          && ( gtf_FlgNeAccAppAllow == (tf)TRUE                 )   /* ⑧ FlgNeAccAppAllow = TRUE                            */
+          && ( ( ( gu1_ESS_ENG_ST_sq != (u1)4               )       /* ESS_ENG_ST ≠4  */
+              && ( tu1_ESS_ENG_ST_status_sq == u1_SG_NORMAL ) )     /* gu1_ESS_ENG_ST_status = NORMAL  */
             || ( tu1_ESS_ENG_ST_status_sq != u1_SG_NORMAL     ) ) ) /* gu1_ESS_ENG_ST_status ≠ NORMAL  */
         {
             ttf_chk_com = (tf)TRUE;
@@ -537,7 +537,7 @@ Make sure every format, space and indent in every typed program. follow the rule
 /******************************************************************************/
 static tf fs_tf_mp3IsOn(int l_int_battery, tf l_tf_status)
 {
-    tf l_tf_isON; // Variable Declaration
+    tf l_tf_isON;                            // Variable Declaration
 
     /* If Statement when ON Condition */
     if ( ( ( l_int_battery > 0  )
