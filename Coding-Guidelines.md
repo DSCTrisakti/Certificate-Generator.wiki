@@ -9,7 +9,7 @@
 <!-- File ID            : Mineversal-DOSTR                                                       -->
 <!------------------------------------------------------------------------------------------------->
 <!-- Author             : Joe                                                                    -->
-<!-- Revision Author    : -                                                                      -->
+<!-- Revision Author	: -                                                                      -->
 <!-- Created Time       : 2023/08/02 09:48 (UTC+07:00)                                           -->
 <!-- Modification Time  : 2023/08/02 08:37 (UTC+07:00)                                           -->
 <!-- Version            : 1 (Number of Version)                                                  -->
@@ -119,15 +119,12 @@ By the way, in C++, <code>//</code> can be used to comment out lines. It is not 
 
 ```
 
-#### IMPORTANT NOTE FOR COMMENTS
-<b>Make sure to always provide a description with comments to clarify each program flow.</b>
-
 ### FORMULA
 Expressions should be separated by spaces (spaces) for easy viewing. Follow the example and code with spaces.
 ```c
 for(i=0; i<MAX_LOOP_NUM; i++)
 {
-[Tab]if(ChgFileName() != TRUE)
+[Tab]if( ChgFileName() != TRUE )
 [Tab]{
 [Tab][Tab]break;
 [Tab]}
@@ -165,7 +162,7 @@ Mark Up Languages (like HTML, MD, etc.):
 ```
 
 Programming Languages:
-
+C:
 ```c
 /******************************************************************************/
 /*  [TITLE (USE THE CAPITAL ALPHABET)]                                        */
@@ -184,6 +181,27 @@ Programming Languages:
 /*  Version             : 0 (Number of Version)                               */
 /*  Revision            : 0 (Number of Revision)                              */
 /******************************************************************************/
+```
+
+Python:
+```python
+#-------------------------------------------------------------------#
+# Python Programming Course                                         #
+#-------------------------------------------------------------------#
+# Copyright (C) 2023 BINUS CENTER                                   #
+# Licensed material of BINUS                                        #
+#-------------------------------------------------------------------#
+# Object            : First_CLass                                   #
+# Outline           : Introduction to the Programming with Python   #
+# File ID           : PPC1                                          #
+#-------------------------------------------------------------------#
+# Author            : Azhar Rizki Zulma                             #
+# Revision Author   : -                                             #
+# Created Time      : 2023/11/5 10,00 (UTC+07:00)                   #
+# Modification Time : -                                             #
+# Version           : 1                                             #
+# Revision          : 0                                             #
+#-------------------------------------------------------------------#
 ```
 Note: If there are more than one author, separate them with commas.
 
@@ -341,7 +359,7 @@ YOUR CODE
 ```
 Note: Use end tag if lines are more than 5
 
-### NAMING RULES
+### NAMING RULES:
 
 The naming rules are largely the same and to make things easier there are three important things to note in naming:
 1. Type to distinguish each type.
@@ -383,8 +401,6 @@ TYPE OF VARIABLE:
 - c = Constant
 - etc depending on the type programming language
 
-#### IMPORTANT NOTES FOR NAMING RULES
-
 There is something else that is important for you to know when creating a name:
 - Use these naming rules as a general reference and as necessary, adjust the naming rules to the programming language you are using, because each programming language also has different naming rules.
 - Don't write the same name as the keyword (if, else, for, while, etc), because it will create errors and cannot be read by a program.
@@ -401,7 +417,104 @@ Here are some rules for creating a function/class:
 - The function name must represent its purpose. we also need to pay attention to the naming of the function. Make sure the name given represents the purpose or task of the function. This can also help other developers easily find out the purpose of the function you created.
 - Create functions to avoid code duplication. If you feel that you often write repetitive code. You should pay attention to the code. Because repetitive code is a strong candidate for creating a function. The goal is none other than so that the code can be reused, just by calling a function.
 
-### CODING/TYPING/WRITING CODE RULES
+#### CONTROL STRUCTURE & PROGRAM BLOCK
+Creating a program block structure that is easy to read is also very important. Apart from making it easier to understand code readability, this can also improve the neatness of code writing. Apart from that, it also makes it easier to carry out line by line testing or makes it easier to check the code by quality assurance.
+
+EXAMPLE:
+```c
+tf fg_tf_check_nume_inh( void )
+{
+    tf ttf_chk_numeinh;
+
+    ttf_chk_numeinh = (tf)FALSE;
+
+    if ( ( stf_chk_iup_numeInh != (tf)TRUE )      /* within fix time APF/usft */
+      || ( stf_chk_iup_inh_GE != (tf)TRUE  ) )    /* within Time_inh_GE */
+    {
+        ttf_chk_numeinh = (tf)TRUE;        /* time is not passed */
+    }
+
+    return( ttf_chk_numeinh );
+}
+```
+
+COMPLEX EXAMPLE:
+```c
+static tf fs_tf_check_ChangeOfMind( void )
+{
+    struct st_commonStatus *sp;
+    u2 tu2_transType;
+    u2 tu2_newGearSt;
+    u2 tu2_outRpm;
+    u2 tu2_EGrpmSt_offset;
+    u2 tu2_EGrpmST;
+    u2 tu2_GearIdx;
+    tf ttf_chk_com;
+    tf ttf_chk_EGsts_START;
+    u1 tu1_ESS_ENG_ST_status_sq;
+
+    /* sp_SOLアクセス */
+    sp = &sp_SOL;
+
+    tu2_transType = sp->transType;
+    tu2_newGearSt = (u2)( sp->newGearState & GEAR_ST_MASK );
+
+    /* 初期化 */
+    ttf_chk_com = (tf)FALSE;
+
+    /* Change of mind 条件判定  */
+    /* ①and②and③             */
+    if ( ( gtf_idleStopFlag_sq == (tf)FALSE     )   /* ① idlestopflag=0    */
+      && ( tu2_transType >= (u2)GP_HREL_START   )   /* 係合要素解放制御中   */
+      && ( tu2_transType <= (u2)GP_HREL_END     ) )
+    {
+        tu2_outRpm = gu2_outRpm_sq;
+
+        if ( ( tu2_newGearSt >= (u2)GEAR_ST_HEVREL_START )
+          && ( tu2_newGearSt <= (u2)GEAR_ST_HEVREL_END   ) )
+        {
+            tu2_GearIdx = (u2)MAP_GEAR_REV( gu2_newGear );
+        }
+        else if ( tu2_newGearSt == (u2)GEAR_ST_REV_HEVREL )
+        {
+            /* Rレンジ状態で、C3係合はgu2_bestGearと関係なくで、直接にGEAR_REVを使う */
+            /* Rレンジ係合要素解放制御はSUB側がないので、B2のデータを使う            */
+            tu2_GearIdx = (u2)MAP_GEAR_REV( GEAR_REV );
+        }
+        else
+        {
+            /* ありえないが領域外参照防止のためガード */
+            tu2_GearIdx = (u2)0;
+        }
+        tu2_EGrpmSt_offset = tb_u2_Interpolate_u2( tu2_outRpm,
+                                                   (u2*)&cu2_OutrpmSyncTable[0],
+                                                   (u2*)&cu2_EGRPM_Start_offset[ tu2_GearIdx ][0],
+                                                   NO_OUTRPM_HEV_AREA5 );
+        tu2_EGrpmST = ( cu2_EGrpm_start_engage + tu2_EGrpmSt_offset );
+        tu1_ESS_ENG_ST_status_sq = gu1_ESS_ENG_ST_status_sq;
+
+        ttf_chk_EGsts_START = fg_tf_chk_sqImp_EGsts_START();
+
+        if ( ( ( gu2_EGrpm_sq >= tu2_EGrpmST                  )   /* ② Egrpm≧EGRPM_Start_Engage+ EGRPM_Start_offset      */
+            && ( ttf_chk_EGsts_START == (tf)TRUE              )   /* ③ EGstatus = EG_START                                */
+            && ( sp_SOL.procState >= (u2)S10                  ) ) /* ④ Hybird係合要素解放制御開始時ソレノイドパターン成立 */
+          && ( ( stf_Hev_COM_RatioDiff == (tf)FALSE           )   /* ⑤ abs(inRpm - outRpm×newgear)≧CulcthEngageRpm_HEV  */
+            || ( stf_Hev_COM_MainPrs == (tf)FALSE             )   /* ⑥ Ps2が閾値以下 or メイン係合非作動                  */
+            || ( stf_Hev_COM_SubPrs == (tf)FALSE              ) ) /* ⑦ PS1 < max(P_ApplyAllow_HEVREL , Ps_WAIT_HEVREL_S1) */
+          && ( gtf_FlgNeAccAppAllow == (tf)TRUE                 ) /* ⑧ FlgNeAccAppAllow = TRUE                            */
+          && ( ( ( gu1_ESS_ENG_ST_sq != (u1)4               )     /* ESS_ENG_ST ≠4  */
+              && ( tu1_ESS_ENG_ST_status_sq == u1_SG_NORMAL ) )   /* gu1_ESS_ENG_ST_status = NORMAL  */
+            || ( tu1_ESS_ENG_ST_status_sq != u1_SG_NORMAL     ) ) ) /* gu1_ESS_ENG_ST_status ≠ NORMAL  */
+        {
+            ttf_chk_com = (tf)TRUE;
+        }
+    }
+
+    return ( ttf_chk_com );
+}
+```
+
+### CODING/TYPING/WRITING CODE RULES:
 
 Make sure every format, space and indent in every typed program. follow the rules that have been determined as a reference to make it easier to read the code. Use the same structure for classes, functions, if, for, while, etc. (declaration and then opening curly brace <code>{</code> below it and don't forget to close the curly brace <code>}</code> after you finish typing the declaration)
 
@@ -425,21 +538,30 @@ Make sure every format, space and indent in every typed program. follow the rule
 static tf fs_tf_mp3IsOn(int l_int_battery, tf l_tf_status)
 {
     tf l_tf_isON; // Variable Declaration
-    
-    if (((l_int_battery > 0) && (l_int_battery > 20)) && (l_tf_status == ON)) // If Statement when ON Condition
+
+    /* If Statement when ON Condition */
+    if ( ( ( l_int_battery > 0  )
+        && ( l_int_battery > 20 ) )
+      && ( l_tf_status == ON      ) )
     {
-        l_tf_isON = ON; // Block Program when ON Condition
-    }
-    else if (((l_int_battery > 0) && (l_int_battery < 20)) && (l_tf_status == ON)) // If Statement when LOW_BATTERY Condition
-    {
-        l_tf_isON = LOW_BATTERY; // Block Program when LOW_BATTERY Condition
-    }
-    else // Statement when OFF Condition
-    {
-        l_tf_isON = OFF; // Block Program when OFF Condition
+        l_tf_isON = ON;                      // Block Program when ON Condition
     }
 
-    return(l_tf_isON) // Return Value of Status MP3
+    /* If Statement when LOW_BATTERY Condition */
+    else if ( ( ( l_int_battery >= 0  )
+             && ( l_int_battery <= 20 ) )
+           && ( l_tf_status == ON       ) )
+    {
+        l_tf_isON = LOW_BATTERY;             // Block Program when LOW_BATTERY Condition
+    }
+
+    /* Statement when OFF Condition */
+    else
+    {
+        l_tf_isON = OFF;                     // Block Program when OFF Condition
+    }
+
+    return(l_tf_isON)                        // Return Value of Status MP3
 }
 ```
 
@@ -460,6 +582,7 @@ Programming Languages:
 ```c
 /******** END OF FILE *********************************************************/
 ```
+<b>IMPORTANT NOTE: Make sure to always provide a description with comments to clarify each program flow.</b>
 
 <!------------------------------------------------------------------------------------------------->
 <!-- END OF FILE                                                                                 -->
