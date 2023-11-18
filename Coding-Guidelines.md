@@ -48,7 +48,7 @@ The description of blocks (units from <code>{</code> to <code>}</code>) is as sh
 
 Example:
 ```c
-for ( i=0; i<MSG_MAX; i++ )
+for ( i = 0; i < MSG_MAX; i++ )
 {
 [Tab]<Syntax>
 [Tab]<Syntax>
@@ -72,7 +72,7 @@ In the case of nested states where blocks are created within blocks, further ind
 bool fs_tf_analizeFileUpCommand( char *cmd, int size )
 {
 [Tab]int i;
-[Tab]for( i=0; i<size; i++ )
+[Tab]for( i = 0; i < size; i++ )
 [Tab]{
 [Tab][Tab]<Syntax>
 [Tab][Tab]<Syntax>
@@ -122,7 +122,7 @@ By the way, in C++, <code>//</code> can be used to comment out lines. It is not 
 ### FORMULA
 Expressions should be separated by spaces (spaces) for easy viewing. Follow the example and code with spaces.
 ```c
-for( i=0; i<MAX_LOOP_NUM; i++ )
+for( i = 0; i < MAX_LOOP_NUM; i++ )
 {
 [Tab]if( ChgFileName() != TRUE )
 [Tab]{
